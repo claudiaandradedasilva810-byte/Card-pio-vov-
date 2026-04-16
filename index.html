@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hot Dog da Vovó - Cardápio Oficial</title>
+    <style>
+        :root { --vermelho: #d32f2f; --laranja: #f39c12; --fundo: #fffcf2; --verde: #25d366; --azul: #2980b9; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--fundo); margin: 0; padding: 15px; color: #2d3436; }
+        .card { background: white; padding: 20px; border-radius: 25px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); max-width: 500px; margin: auto; border-top: 10px solid var(--vermelho); }
+        .header { text-align: center; margin-bottom: 20px; }
+        .header h1 { color: var(--vermelho); margin: 5px 0 0 0; font-size: 28px; text-transform: uppercase; font-weight: 900; }
+        .slogan { color: #7f8c8d; font-style: italic; font-size: 14px; margin-bottom: 15px; display: block; }
+        
+        .fidelidade-banner { background: #fff3e0; border: 2px dashed var(--laranja); padding: 15px; border-radius: 15px; margin-bottom: 20px; text-align: center; }
+        .indicacao-box { background: #e3f2fd; border: 2px solid var(--azul); padding: 15px; border-radius: 15px; margin-top: 10px; text-align: center; font-size: 14px; }
+
+        .secao { background: #fef9e7; color: #856404; padding: 12px; border-radius: 12px; font-weight: bold; margin-top: 20px; border-left: 5px solid var(--laranja); font-size: 13px; }
+        
+        label { font-weight: 700; display: block; margin-top: 15px; font-size: 11px; text-transform: uppercase; color: #555; }
+        input, select, textarea { width: 100%; padding: 15px; margin-top: 5px; border: 2px solid #eee; border-radius: 12px; box-sizing: border-box; font-size: 16px; background: #fafafa; }
+        
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        .item-check { display: flex; align-items: center; gap: 8px; background: #fff; padding: 12px; border-radius: 10px; border: 2px solid #eee; font-size: 14px; cursor: pointer; transition: 0.2s; }
+        .item-check:has(input:checked) { border-color: var(--laranja); background: #fffdf5; }
+
+        .total-box { background: #2d3436; padding: 20px; border-radius: 20px; margin-top: 25px; text-align: center; color: #fff; }
+        .total-box h2 { margin: 5px 0 0 0; font-size: 38px; color: #f1c40f; }
+
+        .btn-whats { background: var(--verde); color: white; border: none; padding: 20px; width: 100%; border-radius: 15px; font-size: 18px; font-weight: 800; cursor: pointer; margin-top: 20px; transition: 0.2s; }
+        .btn-whats:active { transform: scale(0.96); }
+        
+        #painelPasteis, #painelTroco, #painelPix, #painelCartao { display:none; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="header">
+        <div class="fidelidade-banner">
+            ⭐ <b>PROGRAMA FIDELIDADE</b> ⭐<br>
+            A cada 5 pedidos, ganhe um <b>VALE DE R$ 25,00!</b>
+        </div>
+        <h1>Hot Dog da Vovó 👵🌭</h1>
+        <span class="slogan">"Gosto de infância a cada mordida"</span>
+    </div>
+
+    <form id="formPedido">
+        <label>Seu Nome</label>
+        <input type="text" id="nome" required placeholder="Como te chamamos?">
+
+        <div class="indicacao-box">
+            📢 <b>INDIQUE UM AMIGO!</b><br>
+            Se ele comprar, você ganha <span style="color: #2e7d32; font-weight: 800;">R$ 10,00 DE DESCONTO</span>!
+        </div>
+
+        <label>Quem te indicou? (Opcional)</label>
+        <input type="text" id="indicado_por" placeholder="Nome do amigo para conferência">
+
+        <label style="color: var(--azul);">Usar desconto de indicação:</label>
+        <select id="usar_desconto" onchange="calcularTotal()" style="border-color: var(--azul);">
+            <option value="0">Não, nenhum no momento</option>
+            <option value="10">Sim! Quero usar meus R$ 10,00 de desconto</option>
+        </select>
+
+        <div class="secao">🌭 1. LANCHES E COMBOS</div>
+        
+        <div style="display:flex; gap:10px;">
+            <select id="combo" style="flex:3" onchange="calcularTotal()">
+                <option value="" data-price="0">-- Escolha seu Lanche --</option>
+                <optgroup label="Lanches Individuais">
+                    <option value="X Burguer" data-price="22.00">Duplo Burguer - R$22,00</option>
+                    <option value="X Calabresa" data-price="26.00">Duplo Burguer Calabresa - R$26,00</option>
+                    <option value="X Egg" data-price="26.00">Duplo Burguer Egg - R$26,00</option>
+                    <option value="Hot Dog" data-price="10.00">Hot Dog - R$ 10,00</option>
+                    <option value="Hot Dog Duplo" data-price="15.00">Hot Dog Duplo - R$ 15,00</option>
+                </optgroup>
+                <optgroup label="Combos Imperdíveis">
+                    <option value="Combo Mix Total" data-price="46.90">Combo Mix Total - R$ 46,90</option>
+                    <option value="Trio Parada Dura" data-price="35.90">Trio Parada Dura - R$ 35,90</option>
+                    <option value="Combo Tô com Fome" data-price="38.90">Combo Tô com Fome - R$ 38,90</option>
+                    <option value="Kit X-Salada" data-price="29.90">Kit X-Salada - R$ 29,90</option>
+                    <option value="Kit Happy Hour" data-price="49.90">Kit Happy Hour - R$ 49,90</option>
+                    <option value="Kit Infantil" data-price="28.90">Kit Infantil - R$ 28,90</option>
+                </optgroup>
+                <optgroup label="Combos na Caixa">
+                    <option value="2 Lanches na Caixa" data-price="63.90">2 Lanches + Batata/Calabresa - R$ 63,90</option>
+                    <option value="3 Lanches na Caixa" data-price="73.90">3 Lanches + Batata/Calabresa - R$ 73,90</option>
+                    <option value="4 Lanches na Caixa" data-price="86.92">4 Lanches + Batata/Calabresa - R$ 86,92</option>
+                </optgroup>
+            </select>
+            <input type="number" id="qtd" value="1" min="1" style="flex:1" onchange="calcularTotal()">
+        </div>
+
+        <div class="secao">🥟 2. COMBOS DE PASTEL</div>
+
+        <div style="display:flex; gap:10px;">
+            <select id="combo_pastel" style="flex:3" onchange="verificarPasteis(); calcularTotal()">
+                <option value="" data-price="0">-- Escolha o Combo --</option>
+                <option value="12 unidades" data-price="32.90">12 unidades - R$ 32,90</option>
+                <option value="20 unidades" data-price="39.90">20 unidades - R$ 39,90</option>
+            </select>
+            <input type="number" id="qtd_pastel" value="1" min="1" style="flex:1" onchange="calcularTotal()">
+        </div>
+        <div id="painelPasteis">
+            <label>Sabores dos Pastéis:</label>
+            <div class="grid">
+                <label class="item-check"><input type="checkbox" class="sabor-p" value="Calabresa c/ Queijo"> Calabresa c/ Queijo</label>
+                <label class="item-check"><input type="checkbox" class="sabor-p" value="Queijo"> Queijo</label>
+                <label class="item-check"><input type="checkbox" class="sabor-p" value="Pizza"> Pizza</label>
+                <label class="item-check"><input type="checkbox" class="sabor-p" value="Presunto e Queijo"> Presunto e Queijo</label>
+            </div>
+        </div>
+
+        <div class="secao">🍟 3. PORÇÕES DE BATATA</div>
+        
+        <div style="display:flex; gap:10px;">
+            <select id="porcao" style="flex:3" onchange="calcularTotal()">
+                <option value="" data-price="0">-- Escolha a Porção --</option>
+                <option value="Simples" data-price="29.90">Simples - R$ 29,90</option>
+                <option value="Com Queijo" data-price="35.90">Com Queijo - R$ 35,90</option>
+                <option value="Queijo e Calabresa" data-price="37.90">Queijo e Calabresa - R$ 37,90</option>
+            </select>
+            <input type="number" id="qtd_porcao" value="1" min="1" style="flex:1" onchange="calcularTotal()">
+        </div>
+
+        <div class="secao">🥓 4. TURBINE SEU PEDIDO</div>
+        <div class="grid">
+            <label class="item-check"><input type="checkbox" class="extra" data-price="3.00" onchange="calcularTotal()"> + Calabresa (R$ 3,00)</label>
+            <label class="item-check"><input type="checkbox" class="extra" data-price="3.00" onchange="calcularTotal()"> + Salsicha (R$ 3,00)</label>
+            <label class="item-check"><input type="checkbox" class="extra" data-price="3.00" onchange="calcularTotal()"> + Ovo (R$ 3,00)</label>
+            <label class="item-check"><input type="checkbox" class="extra" data-price="4.00" onchange="calcularTotal()"> + Hamburguer (R$ 4,00)</label>
+            <label class="item-check"><input type="checkbox" class="extra" data-price="3.00" onchange="calcularTotal()"> + Mussarela (R$ 3,00)</label>
+        </div>
+
+        <div class="secao">💳 5. PAGAMENTO E ENTREGA</div>
+        <label>Forma de Pagamento</label>
+        <select id="pagamento" onchange="gerenciarPagamento()">
+            <option value="Pix">Pix</option>
+            <option value="Cartão">Cartão (Aproximação)</option>
+            <option value="Dinheiro">Dinheiro</option>
+        </select>
+
+        <div id="painelPix" style="background: #e8f5e9; padding: 12px; border-radius: 12px; margin-top: 10px; border: 1px solid var(--verde); font-size: 14px;">
+            <b style="color: #2e7d32;">DADOS PARA PIX:</b><br>
+            📲 <b>Chave (Celular):</b> 14996691204<br>
+            🆔 <b>CPF:</b> 361.823.638-78<br>
+            👤 <b>Nome:</b> Claudia Andrade da Silva<br>
+            🏦 <b>Banco:</b> Bradesco<br>
+            <hr style="border: 0; border-top: 1px solid #c8e6c9; margin: 8px 0;">
+            <small style="color: #d32f2f;">⚠️ <b>Obrigatório enviar o comprovante para iniciar a produção!</b></small>
+        </div>
+
+        <div id="painelCartao" style="background: #e3f2fd; padding: 12px; border-radius: 12px; margin-top: 10px; border: 1px solid var(--azul);">
+            <small style="color: var(--azul); font-weight: bold;">⚠️ Maquininha apenas para APROXIMAÇÃO</small>
+            <select id="tipo_cartao" style="margin-top: 8px; padding: 8px;">
+                <option value="Débito">Débito</option>
+                <option value="Crédito">Crédito</option>
+            </select>
+        </div>
+
+        <div id="painelTroco" style="margin-top: 10px;">
+            <input type="number" id="troco" placeholder="Troco para quanto?">
+        </div>
+
+        <label>Cidade de Entrega</label>
+        <select id="taxa" onchange="calcularTotal()">
+            <option value="Ourinhos" data-taxa="7">Ourinhos - R$ 7,00</option>
+            <option value="Canitar" data-taxa="10">Canitar - R$ 10,00</option>
+        </select>
+
+        <div class="total-box">
+            <span>TOTAL DO PEDIDO</span>
+            <h2><small style="font-size:18px">R$</small> <span id="displayTotal">0,00</span></h2>
+        </div>
+
+        <textarea id="end" required style="margin-top:20px" placeholder="Endereço: Rua, nº, Bairro e Referência"></textarea>
+        <button type="button" class="btn-whats" onclick="enviar()">🚀 ENVIAR PEDIDO AGORA</button>
+    </form>
+</div>
+
+<script> 
+    function verificarPasteis() { 
+        document.getElementById('painelPasteis').style.display = document.getElementById('combo_pastel').value ? 'block' : 'none'; 
+    }
+
+    function gerenciarPagamento() {
+        const metodo = document.getElementById('pagamento').value;
+        document.getElementById('painelPix').style.display = (metodo === 'Pix') ? 'block' : 'none';
+        document.getElementById('painelCartao').style.display = (metodo === 'Cartão') ? 'block' : 'none';
+        document.getElementById('painelTroco').style.display = (metodo === 'Dinheiro') ? 'block' : 'none';
+    }
+
+    function calcularTotal() {
+        const vCombo = parseFloat(document.getElementById('combo').selectedOptions[0].dataset.price) || 0;
+        const qCombo = parseInt(document.getElementById('qtd').value) || 1;
+        const vPastel = parseFloat(document.getElementById('combo_pastel').selectedOptions[0].dataset.price) || 0;
+        const qPastel = parseInt(document.getElementById('qtd_pastel').value) || 1;
+        const vPorcao = parseFloat(document.getElementById('porcao').selectedOptions[0].dataset.price) || 0;
+        const qPorcao = parseInt(document.getElementById('qtd_porcao').value) || 1;
+        const vTaxa = parseFloat(document.getElementById('taxa').selectedOptions[0].dataset.taxa) || 0;
+        const vDesconto = parseFloat(document.getElementById('usar_desconto').value) || 0;
+
+        let vExtras = 0;
+        document.querySelectorAll('.extra:checked').forEach(e => vExtras += parseFloat(e.dataset.price));
+
+        let total = (vCombo * qCombo) + (vPastel * qPastel) + (vPorcao * qPorcao) + vTaxa + vExtras - vDesconto;
+        document.getElementById('displayTotal').innerText = Math.max(0, total).toFixed(2).replace('.', ',');
+    }
+
+    function enviar() {
+        const nome = document.getElementById('nome').value.trim();
+        const endereco = document.getElementById('end').value.trim();
+        const indicou = document.getElementById('indicado_por').value.trim();
+        const cupom = document.getElementById('usar_desconto').value;
+        const total = document.getElementById('displayTotal').innerText;
+        
+        if(!nome || !endereco) return alert("Preencha Nome e Endereço!");
+
+        const agora = new Date();
+        const id = "PED-" + agora.getDate() + agora.getHours() + agora.getMinutes();
+        
+        let itens = "";
+        if(document.getElementById('combo').value) {
+            itens += `🌭 *Lanche:* ${document.getElementById('qtd').value}x ${document.getElementById('combo').value}%0A`;
+        }
+        if(document.getElementById('combo_pastel').value) {
+            let sab = []; 
+            document.querySelectorAll('.sabor-p:checked').forEach(s => sab.push(s.value));
+            itens += `🥟 *Pastel:* ${document.getElementById('qtd_pastel').value}x ${document.getElementById('combo_pastel').value} (${sab.join(', ') || 'Tradicional'})%0A`;
+        }
+        if(document.getElementById('porcao').value) {
+            itens += `🍟 *Batata:* ${document.getElementById('qtd_porcao').value}x ${document.getElementById('porcao').value}%0A`;
+        }
+
+        let extras = [];
+        document.querySelectorAll('.extra:checked').forEach(e => extras.push(e.parentElement.innerText.split('(')[0].trim()));
+        if(extras.length > 0) itens += `➕ *Extras:* ${extras.join(', ')}%0A`;
+
+        if(!itens) return alert("Selecione pelo menos um item!");
+
+        let formaPagto = document.getElementById('pagamento').value;
+        let avisoAdicional = "";
+        if(formaPagto === 'Pix') {
+            avisoAdicional = "%0A📢 *Favor enviar o comprovante para confirmar o pedido!*";
+        } else if(formaPagto === 'Cartão') {
+            formaPagto = `Cartão (${document.getElementById('tipo_cartao').value} - Aproximação)`;
+        } else if(formaPagto === 'Dinheiro') {
+            const t = document.getElementById('troco').value;
+            formaPagto = t ? `Dinheiro (Troco p/ R$ ${t})` : `Dinheiro (Sem troco)`;
+        }
+
+        const msg = `*NOVO PEDIDO: ${id}*%0A----------------------------%0A👤 *Cliente:* ${nome}%0A${indicou ? '📢 *Indicado por:* '+indicou+'%0A' : ''}${itens}📍 *Cidade:* ${document.getElementById('taxa').value}%0A💳 *Pagam.:* ${formaPagto}${avisoAdicional}%0A💰 *TOTAL:* R$ ${total}%0A----------------------------%0A🏠 *END:* ${endereco}`;
+        
+        window.open(`https://wa.me/5514996691204?text=${msg}`);
+    }
+    window.onload = function() {
+        calcularTotal();
+        gerenciarPagamento();
+    };
+</script>
+</body>
+</html>
